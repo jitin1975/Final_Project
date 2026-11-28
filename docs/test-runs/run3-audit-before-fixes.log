@@ -1,0 +1,768 @@
+
+Running 147 tests using 4 workers
+
+  ✓    1 [api] › tests/api/authz.spec.js:24:1 › TC-AUTHZ-02 malformed Authorization headers are rejected with 401 (48ms)
+  ✓    2 [api] › tests/api/authz.spec.js:69:1 › TC-AUTHZ-05 user_id in the request body cannot assign a task to someone else (254ms)
+[WebServer] error: value "99999999999" is out of range for type integer
+[WebServer]   severity: 'ERROR',
+[WebServer] error: value "99999999999" is out of range for type integer
+[WebServer]   severity: 'ERROR',
+[WebServer] error: value "99999999999" is out of range for type integer
+[WebServer]   severity: 'ERROR',
+  ✓    4 [api] › tests/api/authz.spec.js:9:1 › TC-AUTHZ-01 every task endpoint returns 401 without a token (138ms)
+  ✘    3 [api] › tests/api/robustness.spec.js:8:1 › TC-ROB-01 invalid or out-of-range task IDs return 404 for GET, PUT and DELETE (348ms)
+[WebServer] PayloadTooLargeError: request entity too large
+  ✓    6 [api] › tests/api/authz.spec.js:56:1 › TC-AUTHZ-04 password hash is never returned by the API (475ms)
+  ✘    7 [api] › tests/api/robustness.spec.js:27:1 › TC-ROB-02 request body larger than 100 kB is rejected with 413, not 500 (394ms)
+  ✓    9 [api] › tests/api/robustness.spec.js:40:1 › TC-ROB-03 non-JSON content type and non-object JSON bodies are rejected with 400 (168ms)
+  ✓    5 [api] › tests/api/authz.spec.js:31:1 › TC-AUTHZ-03 a user cannot read, update or delete another user's task (IDOR) (813ms)
+  ✘    8 [api] › tests/api/robustness.spec.js:57:1 › TC-ROB-04 search treats % and _ as normal characters, not SQL wildcards (307ms)
+  ✓   10 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-whitespace-only title: rejected with 400 (244ms)
+  ✓   11 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-title of 101 characters: rejected with 400 (253ms)
+  ✓   12 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-priority not in list: rejected with 400 (182ms)
+  ✓   13 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-description of 501 characters: rejected with 400 (203ms)
+  ✓   14 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-missing title: rejected with 400 (347ms)
+  ✓   15 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-status not in list: rejected with 400 (331ms)
+  ✓   16 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-due date in the past: rejected with 400 (342ms)
+  ✓   17 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-title is not a string: rejected with 400 (218ms)
+  ✓   18 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-due date with bad format: rejected with 400 (269ms)
+  ✓   19 [api] › tests/api/validation.spec.js:28:5 › Task validation (server side) › TC-VAL-impossible calendar date: rejected with 400 (293ms)
+  ✓   22 [api] › tests/api/validation.spec.js:72:5 › Registration / login validation (server side) › TC-VAL-register missing name: rejected with 400 (74ms)
+  ✓   21 [api] › tests/api/validation.spec.js:51:3 › Task validation (server side) › TC-VAL-trim: surrounding whitespace in the title is trimmed before saving (211ms)
+  ✓   20 [api] › tests/api/validation.spec.js:38:3 › Task validation (server side) › TC-VAL-boundaries: 100-char title, 500-char description and today's date are accepted (314ms)
+  ✓   24 [api] › tests/api/validation.spec.js:72:5 › Registration / login validation (server side) › TC-VAL-register short password: rejected with 400 (33ms)
+  ✓   23 [api] › tests/api/validation.spec.js:72:5 › Registration / login validation (server side) › TC-VAL-register invalid email: rejected with 400 (32ms)
+  ✓   26 [api] › tests/api/validation.spec.js:72:5 › Registration / login validation (server side) › TC-VAL-register password over 64 chars: rejected with 400 (33ms)
+  ✓   27 [api] › tests/api/validation.spec.js:79:3 › Registration / login validation (server side) › TC-VAL-malformed JSON body returns 400, not 500 (32ms)
+  ✓   28 [api] › tests/api/validation.spec.js:88:3 › Registration / login validation (server side) › TC-VAL-login with missing fields returns 400 (20ms)
+  ✓   25 [api] › tests/api/validation.spec.js:72:5 › Registration / login validation (server side) › TC-VAL-register password without digit: rejected with 400 (51ms)
+  ✓   29 [api] › tests/api/validation.spec.js:93:3 › Registration / login validation (server side) › TC-VAL-email is stored in lowercase (119ms)
+  ✓   31 [chromium] › tests/e2e/auth.spec.js:13:3 › Registration › TC-AUTH-01 valid registration creates account, logs in and stores hashed password (2.7s)
+  ✓   32 [chromium] › tests/e2e/auth.spec.js:33:3 › Registration › TC-AUTH-02 empty form shows all required-field errors and sends no request (2.5s)
+  ✓   33 [chromium] › tests/e2e/auth.spec.js:57:3 › Registration › TC-AUTH-04 password length boundary: 7 chars rejected, 8 chars accepted (2.6s)
+  ✓   30 [chromium] › tests/e2e/auth.spec.js:48:3 › Registration › TC-AUTH-03 invalid email formats are rejected (4.7s)
+  ✓   34 [chromium] › tests/e2e/auth.spec.js:73:3 › Registration › TC-AUTH-05 password without a digit is rejected (2.4s)
+  ✓   35 [chromium] › tests/e2e/auth.spec.js:82:3 › Registration › TC-AUTH-06 mismatched confirm password is rejected (2.6s)
+  ✓   36 [chromium] › tests/e2e/auth.spec.js:89:3 › Registration › TC-AUTH-07 duplicate email shows conflict error and creates no second account (3.1s)
+  ✓   37 [chromium] › tests/e2e/auth.spec.js:103:3 › Registration › TC-AUTH-08 duplicate email with different letter case is rejected (2.5s)
+  ✓   38 [chromium] › tests/e2e/auth.spec.js:119:3 › Login and logout › TC-AUTH-09 valid credentials log the user in (2.4s)
+  ✓   40 [chromium] › tests/e2e/auth.spec.js:142:3 › Login and logout › TC-AUTH-11 email is case-insensitive at login (2.2s)
+  ✓   39 [chromium] › tests/e2e/auth.spec.js:126:3 › Login and logout › TC-AUTH-10 wrong password and unknown email give the same generic error (3.3s)
+  ✓   42 [chromium] › tests/e2e/auth.spec.js:158:3 › Login and logout › TC-AUTH-13 session survives a page reload; logged-in user is redirected away from /login (4.3s)
+  ✓   41 [chromium] › tests/e2e/auth.spec.js:146:3 › Login and logout › TC-AUTH-12 logout clears session and protected pages are no longer reachable (5.0s)
+  ✓   43 [chromium] › tests/e2e/auth.spec.js:168:3 › Login and logout › TC-AUTH-14 logout after being redirected away from /login works without client errors (3.6s)
+  ✓   44 [chromium] › tests/e2e/bypass.spec.js:13:3 › Bypass testing - HTML form modification › TC-BYP-01 removing the maxlength attribute: 150-char title is rejected by the server (3.9s)
+  ✓   45 [chromium] › tests/e2e/bypass.spec.js:29:3 › Bypass testing - HTML form modification › TC-BYP-02 injecting an extra <option>: invalid priority "urgent" is rejected (2.8s)
+  ✓   47 [chromium] › tests/e2e/bypass.spec.js:67:3 › Bypass testing - request tampering (client JS validation skipped) › TC-BYP-04 whitespace-only title injected into the request is rejected (3.4s)
+  ✓   46 [chromium] › tests/e2e/bypass.spec.js:50:3 › Bypass testing - HTML form modification › TC-BYP-03 removing the description maxlength: 600-char description is rejected (3.8s)
+  ✓   48 [chromium] › tests/e2e/bypass.spec.js:83:3 › Bypass testing - request tampering (client JS validation skipped) › TC-BYP-05 past due date injected into the request is rejected (3.6s)
+  ✓   51 [chromium] › tests/e2e/network.spec.js:10:1 › TC-NET-01 login request fails (connection dropped): error shown, user stays on login (2.2s)
+  ✓   50 [chromium] › tests/e2e/bypass.spec.js:120:3 › Bypass testing - request tampering (client JS validation skipped) › TC-BYP-07 registration with client checks bypassed (short password, bad email) is rejected (2.6s)
+  ✓   52 [chromium] › tests/e2e/network.spec.js:25:1 › TC-NET-02 browser goes offline while creating a task: input kept, retry works once online (3.2s)
+  ✓   49 [chromium] › tests/e2e/bypass.spec.js:100:3 › Bypass testing - request tampering (client JS validation skipped) › TC-BYP-06 invalid status value injected on edit is rejected and DB is unchanged (5.0s)
+  ✓   53 [chromium] › tests/e2e/network.spec.js:43:1 › TC-NET-03 task list returns HTTP 500: error banner with working Retry (3.1s)
+  ✓   54 [chromium] › tests/e2e/network.spec.js:62:1 › TC-NET-04 non-JSON 502 from a proxy is handled gracefully (4.7s)
+  ✓   57 [chromium] › tests/e2e/network.spec.js:99:1 › TC-NET-07 delete fails with a network error: task stays visible and in the DB (2.6s)
+  ✓   55 [chromium] › tests/e2e/network.spec.js:70:1 › TC-NET-05 slow API: loading indicator is shown until data arrives (5.6s)
+  ✓   60 [chromium] › tests/e2e/robustness.spec.js:14:1 › TC-UI-02 every navigation link leads to the right page (1.3s)
+  ✓   56 [chromium] › tests/e2e/network.spec.js:83:1 › TC-NET-06 slow API + double click on "Create task" creates only one task (7.6s)
+[WebServer] error: value "99999999999" is out of range for type integer
+[WebServer]   severity: 'ERROR',
+[WebServer] error: value "99999999999" is out of range for type integer
+[WebServer]   severity: 'ERROR',
+  ✓   58 [chromium] › tests/e2e/network.spec.js:116:1 › TC-NET-08 a late (stale) response does not overwrite what the user typed in the edit form (5.8s)
+  ✘   61 [chromium] › tests/e2e/robustness.spec.js:37:1 › TC-UI-03 edit page with an invalid or out-of-range task ID shows "Task not found" (9.6s)
+  ✘   62 [chromium] › tests/e2e/robustness.spec.js:49:1 › TC-NET-09 API that never answers: request times out with a clear message (8.7s)
+  ✘   63 [chromium] › tests/e2e/robustness.spec.js:67:1 › TC-TASK-13 marking a task done while filtering "To do" removes it from that list (8.6s)
+  ✓   66 [chromium] › tests/e2e/session.spec.js:24:1 › TC-SES-01 no session token: protected routes redirect to login (905ms)
+  ✓   67 [chromium] › tests/e2e/session.spec.js:31:1 › TC-SES-02 tampered token (signature altered) logs the user out with a message (1.0s)
+  ✓   68 [chromium] › tests/e2e/session.spec.js:41:1 › TC-SES-03 expired token logs the user out with a message (890ms)
+  ✓   69 [chromium] › tests/e2e/session.spec.js:51:1 › TC-SES-04 forged token (wrong secret) claiming another user id gives no access (1.1s)
+  ✓   70 [chromium] › tests/e2e/session.spec.js:64:1 › TC-SES-05 editing the stored "user" object does not change whose data is shown (888ms)
+  ✓   71 [chromium] › tests/e2e/session.spec.js:82:1 › TC-SES-06 token of a user deleted from the database is rejected (986ms)
+  ✓   72 [chromium] › tests/e2e/session.spec.js:92:1 › TC-SES-07 corrupted "user" JSON in storage does not crash the app (773ms)
+  ✘   64 [chromium] › tests/e2e/robustness.spec.js:86:1 › TC-TASK-14 success message is not shown again after a page reload (9.9s)
+  ✘   65 [chromium] › tests/e2e/robustness.spec.js:98:1 › TC-TASK-15 deleting a task that was already deleted elsewhere removes it cleanly (10.5s)
+  ✓   73 [chromium] › tests/e2e/session.spec.js:102:1 › TC-SES-08 session is shared by tabs of one browser but not by a separate browser context (3.5s)
+  ✓   75 [chromium] › tests/e2e/tasks.spec.js:11:3 › Create task › TC-TASK-01 new user sees the empty state (1.7s)
+  ✓   74 [chromium] › tests/e2e/session.spec.js:117:1 › TC-SES-09 session expiring mid-use: next action redirects to login (3.0s)
+  ✓   76 [chromium] › tests/e2e/tasks.spec.js:17:3 › Create task › TC-TASK-02 creating a task shows it in the list and inserts a DB row (2.5s)
+  ✓   77 [chromium] › tests/e2e/tasks.spec.js:47:3 › Create task › TC-TASK-03 empty or whitespace-only title is rejected on the client (2.2s)
+  ✓   78 [chromium] › tests/e2e/tasks.spec.js:61:3 › Create task › TC-TASK-04 title boundary: 100 characters accepted, 101st character blocked (2.7s)
+  ✓   79 [chromium] › tests/e2e/tasks.spec.js:75:3 › Create task › TC-TASK-05 due date in the past is rejected, today is accepted (2.0s)
+  ✓   80 [chromium] › tests/e2e/tasks.spec.js:89:3 › Create task › TC-TASK-06 special characters, HTML/script and SQL text are stored and shown literally (4.0s)
+  ✘   59 [chromium] › tests/e2e/robustness.spec.js:5:1 › TC-UI-01 unknown URL shows a "Page not found" page with a working link back (32.7s)
+  ✓   81 [chromium] › tests/e2e/tasks.spec.js:112:3 › Edit, complete, delete › TC-TASK-07 editing a task updates the list and the database (3.8s)
+  ✓   82 [chromium] › tests/e2e/tasks.spec.js:137:3 › Edit, complete, delete › TC-TASK-08 mark done and reopen toggle the status in the database (4.2s)
+  ✓   83 [chromium] › tests/e2e/tasks.spec.js:154:3 › Edit, complete, delete › TC-TASK-09 delete asks for confirmation; cancel keeps the task, OK removes it (2.8s)
+  ✓   84 [chromium] › tests/e2e/tasks.spec.js:195:3 › Filter, search, persistence › TC-TASK-11 filter by status and search by keyword (4.6s)
+  ✓   85 [chromium] › tests/e2e/tasks.spec.js:225:3 › Filter, search, persistence › TC-TASK-12 tasks persist after reload and after logging out and back in (5.1s)
+  ✓   86 [chromium] › tests/e2e/tasks.spec.js:177:3 › Edit, complete, delete › TC-TASK-10 overdue tasks are highlighted and can still be marked done (4.4s)
+  ✓   87 [chromium] › tests/e2e/workflow.spec.js:5:1 › TC-WF-01 full journey: register -> create -> edit -> complete -> filter -> delete -> logout -> login (6.9s)
+  ✓   88 [chromium] › tests/e2e/workflow.spec.js:71:1 › TC-WF-02 two users in separate browser sessions only ever see their own tasks (4.9s)
+  ✓   89 [chrome] › tests/e2e/auth.spec.js:33:3 › Registration › TC-AUTH-02 empty form shows all required-field errors and sends no request (2.4s)
+  ✓   90 [chrome] › tests/e2e/auth.spec.js:13:3 › Registration › TC-AUTH-01 valid registration creates account, logs in and stores hashed password (2.9s)
+  ✓   91 [chrome] › tests/e2e/auth.spec.js:73:3 › Registration › TC-AUTH-05 password without a digit is rejected (1.8s)
+  ✓   94 [chrome] › tests/e2e/auth.spec.js:82:3 › Registration › TC-AUTH-06 mismatched confirm password is rejected (2.8s)
+  ✓   95 [chrome] › tests/e2e/auth.spec.js:89:3 › Registration › TC-AUTH-07 duplicate email shows conflict error and creates no second account (2.9s)
+  ✓   92 [chrome] › tests/e2e/auth.spec.js:57:3 › Registration › TC-AUTH-04 password length boundary: 7 chars rejected, 8 chars accepted (5.0s)
+  ✓   96 [chrome] › tests/e2e/auth.spec.js:103:3 › Registration › TC-AUTH-08 duplicate email with different letter case is rejected (2.9s)
+  ✓   93 [chrome] › tests/e2e/auth.spec.js:48:3 › Registration › TC-AUTH-03 invalid email formats are rejected (5.3s)
+  ✓   97 [chrome] › tests/e2e/auth.spec.js:119:3 › Login and logout › TC-AUTH-09 valid credentials log the user in (3.1s)
+  ✓   98 [chrome] › tests/e2e/auth.spec.js:126:3 › Login and logout › TC-AUTH-10 wrong password and unknown email give the same generic error (3.6s)
+  ✓   99 [chrome] › tests/e2e/auth.spec.js:142:3 › Login and logout › TC-AUTH-11 email is case-insensitive at login (3.3s)
+  ✓  100 [chrome] › tests/e2e/auth.spec.js:146:3 › Login and logout › TC-AUTH-12 logout clears session and protected pages are no longer reachable (6.0s)
+  ✓  101 [chrome] › tests/e2e/auth.spec.js:158:3 › Login and logout › TC-AUTH-13 session survives a page reload; logged-in user is redirected away from /login (5.4s)
+  ✓  102 [chrome] › tests/e2e/auth.spec.js:168:3 › Login and logout › TC-AUTH-14 logout after being redirected away from /login works without client errors (3.7s)
+  ✓  103 [chrome] › tests/e2e/bypass.spec.js:13:3 › Bypass testing - HTML form modification › TC-BYP-01 removing the maxlength attribute: 150-char title is rejected by the server (5.6s)
+  ✓  104 [chrome] › tests/e2e/bypass.spec.js:29:3 › Bypass testing - HTML form modification › TC-BYP-02 injecting an extra <option>: invalid priority "urgent" is rejected (4.4s)
+  ✓  105 [chrome] › tests/e2e/bypass.spec.js:50:3 › Bypass testing - HTML form modification › TC-BYP-03 removing the description maxlength: 600-char description is rejected (4.3s)
+  ✓  106 [chrome] › tests/e2e/bypass.spec.js:67:3 › Bypass testing - request tampering (client JS validation skipped) › TC-BYP-04 whitespace-only title injected into the request is rejected (4.3s)
+  ✓  107 [chrome] › tests/e2e/bypass.spec.js:83:3 › Bypass testing - request tampering (client JS validation skipped) › TC-BYP-05 past due date injected into the request is rejected (4.2s)
+  ✓  109 [chrome] › tests/e2e/bypass.spec.js:120:3 › Bypass testing - request tampering (client JS validation skipped) › TC-BYP-07 registration with client checks bypassed (short password, bad email) is rejected (3.2s)
+  ✓  110 [chrome] › tests/e2e/network.spec.js:10:1 › TC-NET-01 login request fails (connection dropped): error shown, user stays on login (2.6s)
+  ✓  108 [chrome] › tests/e2e/bypass.spec.js:100:3 › Bypass testing - request tampering (client JS validation skipped) › TC-BYP-06 invalid status value injected on edit is rejected and DB is unchanged (5.6s)
+  ✓  111 [chrome] › tests/e2e/network.spec.js:25:1 › TC-NET-02 browser goes offline while creating a task: input kept, retry works once online (4.7s)
+  ✓  113 [chrome] › tests/e2e/network.spec.js:62:1 › TC-NET-04 non-JSON 502 from a proxy is handled gracefully (4.9s)
+  ✓  112 [chrome] › tests/e2e/network.spec.js:43:1 › TC-NET-03 task list returns HTTP 500: error banner with working Retry (5.1s)
+  ✓  114 [chrome] › tests/e2e/network.spec.js:70:1 › TC-NET-05 slow API: loading indicator is shown until data arrives (5.6s)
+  ✓  116 [chrome] › tests/e2e/network.spec.js:99:1 › TC-NET-07 delete fails with a network error: task stays visible and in the DB (4.2s)
+  ✓  119 [chrome] › tests/e2e/robustness.spec.js:14:1 › TC-UI-02 every navigation link leads to the right page (1.6s)
+  ✓  115 [chrome] › tests/e2e/network.spec.js:83:1 › TC-NET-06 slow API + double click on "Create task" creates only one task (7.1s)
+  ✓  117 [chrome] › tests/e2e/network.spec.js:116:1 › TC-NET-08 a late (stale) response does not overwrite what the user typed in the edit form (7.7s)
+[WebServer] error: value "99999999999" is out of range for type integer
+[WebServer]   severity: 'ERROR',
+[WebServer] error: value "99999999999" is out of range for type integer
+[WebServer]   severity: 'ERROR',
+  ✘  121 [chrome] › tests/e2e/robustness.spec.js:49:1 › TC-NET-09 API that never answers: request times out with a clear message (9.7s)
+  ✘  120 [chrome] › tests/e2e/robustness.spec.js:37:1 › TC-UI-03 edit page with an invalid or out-of-range task ID shows "Task not found" (10.9s)
+  ✘  122 [chrome] › tests/e2e/robustness.spec.js:67:1 › TC-TASK-13 marking a task done while filtering "To do" removes it from that list (10.1s)
+  ✓  125 [chrome] › tests/e2e/session.spec.js:24:1 › TC-SES-01 no session token: protected routes redirect to login (1.8s)
+  ✓  126 [chrome] › tests/e2e/session.spec.js:31:1 › TC-SES-02 tampered token (signature altered) logs the user out with a message (1.4s)
+  ✓  127 [chrome] › tests/e2e/session.spec.js:41:1 › TC-SES-03 expired token logs the user out with a message (1.2s)
+  ✓  128 [chrome] › tests/e2e/session.spec.js:51:1 › TC-SES-04 forged token (wrong secret) claiming another user id gives no access (1.2s)
+  ✓  129 [chrome] › tests/e2e/session.spec.js:64:1 › TC-SES-05 editing the stored "user" object does not change whose data is shown (1.3s)
+  ✘  123 [chrome] › tests/e2e/robustness.spec.js:86:1 › TC-TASK-14 success message is not shown again after a page reload (10.1s)
+  ✓  130 [chrome] › tests/e2e/session.spec.js:82:1 › TC-SES-06 token of a user deleted from the database is rejected (2.5s)
+  ✘  124 [chrome] › tests/e2e/robustness.spec.js:98:1 › TC-TASK-15 deleting a task that was already deleted elsewhere removes it cleanly (10.8s)
+  ✓  131 [chrome] › tests/e2e/session.spec.js:92:1 › TC-SES-07 corrupted "user" JSON in storage does not crash the app (2.2s)
+  ✓  133 [chrome] › tests/e2e/tasks.spec.js:11:3 › Create task › TC-TASK-01 new user sees the empty state (3.1s)
+  ✓  132 [chrome] › tests/e2e/session.spec.js:102:1 › TC-SES-08 session is shared by tabs of one browser but not by a separate browser context (5.8s)
+  ✘  118 [chrome] › tests/e2e/robustness.spec.js:5:1 › TC-UI-01 unknown URL shows a "Page not found" page with a working link back (32.8s)
+  ✓  134 [chrome] › tests/e2e/session.spec.js:117:1 › TC-SES-09 session expiring mid-use: next action redirects to login (6.1s)
+  ✓  136 [chrome] › tests/e2e/tasks.spec.js:47:3 › Create task › TC-TASK-03 empty or whitespace-only title is rejected on the client (3.1s)
+  ✓  135 [chrome] › tests/e2e/tasks.spec.js:17:3 › Create task › TC-TASK-02 creating a task shows it in the list and inserts a DB row (5.3s)
+  ✓  137 [chrome] › tests/e2e/tasks.spec.js:75:3 › Create task › TC-TASK-05 due date in the past is rejected, today is accepted (4.6s)
+  ✓  138 [chrome] › tests/e2e/tasks.spec.js:61:3 › Create task › TC-TASK-04 title boundary: 100 characters accepted, 101st character blocked (4.7s)
+  ✓  139 [chrome] › tests/e2e/tasks.spec.js:89:3 › Create task › TC-TASK-06 special characters, HTML/script and SQL text are stored and shown literally (5.7s)
+  ✓  140 [chrome] › tests/e2e/tasks.spec.js:112:3 › Edit, complete, delete › TC-TASK-07 editing a task updates the list and the database (6.2s)
+  ✓  141 [chrome] › tests/e2e/tasks.spec.js:137:3 › Edit, complete, delete › TC-TASK-08 mark done and reopen toggle the status in the database (4.8s)
+  ✓  142 [chrome] › tests/e2e/tasks.spec.js:154:3 › Edit, complete, delete › TC-TASK-09 delete asks for confirmation; cancel keeps the task, OK removes it (4.5s)
+  ✓  143 [chrome] › tests/e2e/tasks.spec.js:177:3 › Edit, complete, delete › TC-TASK-10 overdue tasks are highlighted and can still be marked done (5.8s)
+  ✓  144 [chrome] › tests/e2e/tasks.spec.js:195:3 › Filter, search, persistence › TC-TASK-11 filter by status and search by keyword (5.2s)
+  ✓  145 [chrome] › tests/e2e/tasks.spec.js:225:3 › Filter, search, persistence › TC-TASK-12 tasks persist after reload and after logging out and back in (5.6s)
+  ✓  146 [chrome] › tests/e2e/workflow.spec.js:5:1 › TC-WF-01 full journey: register -> create -> edit -> complete -> filter -> delete -> logout -> login (6.7s)
+  ✓  147 [chrome] › tests/e2e/workflow.spec.js:71:1 › TC-WF-02 two users in separate browser sessions only ever see their own tasks (5.3s)
+
+
+  1) [api] › tests/api/robustness.spec.js:8:1 › TC-ROB-01 invalid or out-of-range task IDs return 404 for GET, PUT and DELETE 
+
+    Error: GET /api/tasks/99999999999
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      19 |     const del = await request.delete(`/api/tasks/${id}`, { headers: auth(user.token) });
+      20 |     for (const [method, res] of [['GET', get], ['PUT', put], ['DELETE', del]]) {
+    > 21 |       expect(res.status(), `${method} /api/tasks/${id}`).toBe(404);
+         |                                                          ^
+      22 |       expect((await res.json()).error).toBe('Task not found');
+      23 |     }
+      24 |   }
+        at tests/api/robustness.spec.js:21:58
+
+    Error Context: test-results/robustness-TC-ROB-01-inval-044e1--404-for-GET-PUT-and-DELETE-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-ROB-01-inval-044e1--404-for-GET-PUT-and-DELETE-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-ROB-01-inval-044e1--404-for-GET-PUT-and-DELETE-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [api] › tests/api/robustness.spec.js:27:1 › TC-ROB-02 request body larger than 100 kB is rejected with 413, not 500 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 413
+    Received: 500
+
+      33 |     data: { title: 'big', description: 'a'.repeat(200_000) },
+      34 |   });
+    > 35 |   expect(res.status()).toBe(413);
+         |                        ^
+      36 |   expect((await res.json()).error).toBe('Request body too large');
+      37 |   expect(await db.tasksForUser(user.id)).toHaveLength(0);
+      38 | });
+        at tests/api/robustness.spec.js:35:24
+
+    Error Context: test-results/robustness-TC-ROB-02-reque-7bae3-s-rejected-with-413-not-500-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-ROB-02-reque-7bae3-s-rejected-with-413-not-500-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-ROB-02-reque-7bae3-s-rejected-with-413-not-500-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [api] › tests/api/robustness.spec.js:57:1 › TC-ROB-04 search treats % and _ as normal characters, not SQL wildcards 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 2
+
+      Array [
+    +   "Ordinary task",
+    +   "Rename file_v2",
+        "Grow savings by 10%",
+      ]
+
+      68 |       ).json()
+      69 |     ).tasks.map((t) => t.title);
+    > 70 |   expect(await search('%')).toEqual(['Grow savings by 10%']);
+         |                             ^
+      71 |   expect(await search('_')).toEqual(['Rename file_v2']);
+      72 |   expect(await search('10%')).toEqual(['Grow savings by 10%']);
+      73 | });
+        at tests/api/robustness.spec.js:70:29
+
+    Error Context: test-results/robustness-TC-ROB-04-searc-757dc-haracters-not-SQL-wildcards-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-ROB-04-searc-757dc-haracters-not-SQL-wildcards-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-ROB-04-searc-757dc-haracters-not-SQL-wildcards-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/e2e/robustness.spec.js:5:1 › TC-UI-01 unknown URL shows a "Page not found" page with a working link back 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: 'Go to my tasks' })
+
+
+       8 |   await page.goto('/this/page/does/not/exist');
+       9 |   await expect(page.getByTestId('page-not-found')).toBeVisible();
+    > 10 |   await page.getByRole('link', { name: 'Go to my tasks' }).click();
+         |                                                            ^
+      11 |   await expect(page).toHaveURL('/login'); // not logged in -> sent to login
+      12 | });
+      13 |
+        at tests/e2e/robustness.spec.js:10:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/e2e/robustness.spec.js:37:1 › TC-UI-03 edit page with an invalid or out-of-range task ID shows "Task not found" 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('not-found')
+    Expected: visible
+    Timeout: 7000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('not-found') with timeout 7000ms
+      - waiting for getByTestId('not-found')
+
+
+      40 |   for (const id of ['abc', '999999', '99999999999']) {
+      41 |     await page.goto(`/tasks/${id}/edit`);
+    > 42 |     await expect(page.getByTestId('not-found')).toBeVisible();
+         |                                                 ^
+      43 |     await expect(page.getByTestId('error-banner')).toHaveCount(0);
+      44 |   }
+      45 |   await page.getByRole('link', { name: 'Back to my tasks' }).click();
+        at tests/e2e/robustness.spec.js:42:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests/e2e/robustness.spec.js:49:1 › TC-NET-09 API that never answers: request times out with a clear message 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('error-banner')
+    Expected substring: "The server took too long to respond. Please try again."
+    Timeout: 7000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByTestId('error-banner') with timeout 7000ms
+      - waiting for getByTestId('error-banner')
+
+
+      59 |   await expect(page.getByTestId('loading')).toBeVisible();
+      60 |   await page.clock.fastForward(20_000);
+    > 61 |   await expect(page.getByTestId('error-banner')).toContainText(
+         |                                                  ^
+      62 |     'The server took too long to respond. Please try again.'
+      63 |   );
+      64 |   await expect(page.getByTestId('loading')).toHaveCount(0);
+        at tests/e2e/robustness.spec.js:61:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests/e2e/robustness.spec.js:67:1 › TC-TASK-13 marking a task done while filtering "To do" removes it from that list 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('task-title')
+    Timeout: 7000ms
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+        "Second todo",
+    +   "First todo",
+      ]
+
+    Call log:
+      - Expect "toHaveText" getByTestId('task-title') with timeout 7000ms
+      - waiting for getByTestId('task-title')
+        18 × locator resolved to 2 elements
+
+
+      81 |     .click();
+      82 |   await expect(page.getByTestId('flash')).toHaveText('Task marked as done');
+    > 83 |   await expect(page.getByTestId('task-title')).toHaveText(['Second todo']);
+         |                                                ^
+      84 | });
+      85 |
+      86 | test('TC-TASK-14 success message is not shown again after a page reload', async ({
+        at tests/e2e/robustness.spec.js:83:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › tests/e2e/robustness.spec.js:86:1 › TC-TASK-14 success message is not shown again after a page reload 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flash')
+    Expected: 0
+    Received: 1
+    Timeout:  7000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('flash') with timeout 7000ms
+      - waiting for getByTestId('flash')
+        18 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      93 |   await page.reload();
+      94 |   await expect(page.getByTestId('task-title')).toHaveText('Flash check');
+    > 95 |   await expect(page.getByTestId('flash')).toHaveCount(0);
+         |                                           ^
+      96 | });
+      97 |
+      98 | test('TC-TASK-15 deleting a task that was already deleted elsewhere removes it cleanly', async ({
+        at tests/e2e/robustness.spec.js:95:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › tests/e2e/robustness.spec.js:98:1 › TC-TASK-15 deleting a task that was already deleted elsewhere removes it cleanly 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('flash')
+    Expected: "Task was already deleted"
+    Timeout: 7000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('flash') with timeout 7000ms
+      - waiting for getByTestId('flash')
+
+
+      110 |   page.once('dialog', (d) => d.accept());
+      111 |   await page.getByTestId('delete').click();
+    > 112 |   await expect(page.getByTestId('flash')).toHaveText('Task was already deleted');
+          |                                           ^
+      113 |   await expect(page.getByTestId('task-item')).toHaveCount(0);
+      114 |   await expect(page.getByTestId('error-banner')).toHaveCount(0);
+      115 | });
+        at tests/e2e/robustness.spec.js:112:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chrome] › tests/e2e/robustness.spec.js:5:1 › TC-UI-01 unknown URL shows a "Page not found" page with a working link back 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: 'Go to my tasks' })
+
+
+       8 |   await page.goto('/this/page/does/not/exist');
+       9 |   await expect(page.getByTestId('page-not-found')).toBeVisible();
+    > 10 |   await page.getByRole('link', { name: 'Go to my tasks' }).click();
+         |                                                            ^
+      11 |   await expect(page).toHaveURL('/login'); // not logged in -> sent to login
+      12 | });
+      13 |
+        at tests/e2e/robustness.spec.js:10:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chrome/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chrome/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-UI-01-unknow-64fb3-ge-with-a-working-link-back-chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chrome] › tests/e2e/robustness.spec.js:37:1 › TC-UI-03 edit page with an invalid or out-of-range task ID shows "Task not found" 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('not-found')
+    Expected: visible
+    Timeout: 7000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('not-found') with timeout 7000ms
+      - waiting for getByTestId('not-found')
+
+
+      40 |   for (const id of ['abc', '999999', '99999999999']) {
+      41 |     await page.goto(`/tasks/${id}/edit`);
+    > 42 |     await expect(page.getByTestId('not-found')).toBeVisible();
+         |                                                 ^
+      43 |     await expect(page.getByTestId('error-banner')).toHaveCount(0);
+      44 |   }
+      45 |   await page.getByRole('link', { name: 'Back to my tasks' }).click();
+        at tests/e2e/robustness.spec.js:42:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chrome/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chrome/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-UI-03-edit-p-650e9-sk-ID-shows-Task-not-found--chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chrome] › tests/e2e/robustness.spec.js:49:1 › TC-NET-09 API that never answers: request times out with a clear message 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('error-banner')
+    Expected substring: "The server took too long to respond. Please try again."
+    Timeout: 7000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByTestId('error-banner') with timeout 7000ms
+      - waiting for getByTestId('error-banner')
+
+
+      59 |   await expect(page.getByTestId('loading')).toBeVisible();
+      60 |   await page.clock.fastForward(20_000);
+    > 61 |   await expect(page.getByTestId('error-banner')).toContainText(
+         |                                                  ^
+      62 |     'The server took too long to respond. Please try again.'
+      63 |   );
+      64 |   await expect(page.getByTestId('loading')).toHaveCount(0);
+        at tests/e2e/robustness.spec.js:61:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chrome/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chrome/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-NET-09-API-t-16fa7-es-out-with-a-clear-message-chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [chrome] › tests/e2e/robustness.spec.js:67:1 › TC-TASK-13 marking a task done while filtering "To do" removes it from that list 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('task-title')
+    Timeout: 7000ms
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+        "Second todo",
+    +   "First todo",
+      ]
+
+    Call log:
+      - Expect "toHaveText" getByTestId('task-title') with timeout 7000ms
+      - waiting for getByTestId('task-title')
+        18 × locator resolved to 2 elements
+
+
+      81 |     .click();
+      82 |   await expect(page.getByTestId('flash')).toHaveText('Task marked as done');
+    > 83 |   await expect(page.getByTestId('task-title')).toHaveText(['Second todo']);
+         |                                                ^
+      84 | });
+      85 |
+      86 | test('TC-TASK-14 success message is not shown again after a page reload', async ({
+        at tests/e2e/robustness.spec.js:83:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chrome/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chrome/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-TASK-13-mark-dfec7-o-removes-it-from-that-list-chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [chrome] › tests/e2e/robustness.spec.js:86:1 › TC-TASK-14 success message is not shown again after a page reload 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flash')
+    Expected: 0
+    Received: 1
+    Timeout:  7000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('flash') with timeout 7000ms
+      - waiting for getByTestId('flash')
+        18 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      93 |   await page.reload();
+      94 |   await expect(page.getByTestId('task-title')).toHaveText('Flash check');
+    > 95 |   await expect(page.getByTestId('flash')).toHaveCount(0);
+         |                                           ^
+      96 | });
+      97 |
+      98 | test('TC-TASK-15 deleting a task that was already deleted elsewhere removes it cleanly', async ({
+        at tests/e2e/robustness.spec.js:95:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chrome/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chrome/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-TASK-14-succ-ea32c-n-again-after-a-page-reload-chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [chrome] › tests/e2e/robustness.spec.js:98:1 › TC-TASK-15 deleting a task that was already deleted elsewhere removes it cleanly 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('flash')
+    Expected: "Task was already deleted"
+    Timeout: 7000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('flash') with timeout 7000ms
+      - waiting for getByTestId('flash')
+
+
+      110 |   page.once('dialog', (d) => d.accept());
+      111 |   await page.getByTestId('delete').click();
+    > 112 |   await expect(page.getByTestId('flash')).toHaveText('Task was already deleted');
+          |                                           ^
+      113 |   await expect(page.getByTestId('task-item')).toHaveCount(0);
+      114 |   await expect(page.getByTestId('error-banner')).toHaveCount(0);
+      115 | });
+        at tests/e2e/robustness.spec.js:112:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chrome/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chrome/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-TASK-15-dele-bad26-lsewhere-removes-it-cleanly-chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15 failed
+    [api] › tests/api/robustness.spec.js:8:1 › TC-ROB-01 invalid or out-of-range task IDs return 404 for GET, PUT and DELETE 
+    [api] › tests/api/robustness.spec.js:27:1 › TC-ROB-02 request body larger than 100 kB is rejected with 413, not 500 
+    [api] › tests/api/robustness.spec.js:57:1 › TC-ROB-04 search treats % and _ as normal characters, not SQL wildcards 
+    [chromium] › tests/e2e/robustness.spec.js:5:1 › TC-UI-01 unknown URL shows a "Page not found" page with a working link back 
+    [chromium] › tests/e2e/robustness.spec.js:37:1 › TC-UI-03 edit page with an invalid or out-of-range task ID shows "Task not found" 
+    [chromium] › tests/e2e/robustness.spec.js:49:1 › TC-NET-09 API that never answers: request times out with a clear message 
+    [chromium] › tests/e2e/robustness.spec.js:67:1 › TC-TASK-13 marking a task done while filtering "To do" removes it from that list 
+    [chromium] › tests/e2e/robustness.spec.js:86:1 › TC-TASK-14 success message is not shown again after a page reload 
+    [chromium] › tests/e2e/robustness.spec.js:98:1 › TC-TASK-15 deleting a task that was already deleted elsewhere removes it cleanly 
+    [chrome] › tests/e2e/robustness.spec.js:5:1 › TC-UI-01 unknown URL shows a "Page not found" page with a working link back 
+    [chrome] › tests/e2e/robustness.spec.js:37:1 › TC-UI-03 edit page with an invalid or out-of-range task ID shows "Task not found" 
+    [chrome] › tests/e2e/robustness.spec.js:49:1 › TC-NET-09 API that never answers: request times out with a clear message 
+    [chrome] › tests/e2e/robustness.spec.js:67:1 › TC-TASK-13 marking a task done while filtering "To do" removes it from that list 
+    [chrome] › tests/e2e/robustness.spec.js:86:1 › TC-TASK-14 success message is not shown again after a page reload 
+    [chrome] › tests/e2e/robustness.spec.js:98:1 › TC-TASK-15 deleting a task that was already deleted elsewhere removes it cleanly 
+  132 passed (2.6m)

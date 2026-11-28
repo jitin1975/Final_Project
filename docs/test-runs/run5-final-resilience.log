@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+[WebServer] PostgreSQL idle client error (connection will be re-created): terminating connection due to administrator command
+  ✓  1 [resilience] › tests/resilience/db-connection-loss.spec.js:9:1 › TC-ROB-05 API keeps working after its database connections are dropped (681ms)
+
+  1 passed (1.9s)

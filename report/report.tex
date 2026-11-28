@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,longtable,array,multirow,colortbl}
+\usepackage{tikz,pgfplots}
+\usepackage[most]{tcolorbox}
+\usepackage[inline]{enumitem}
+\usepackage{titlesec,fancyhdr,caption,subcaption,listings}
+\usepackage{float,needspace}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds}
+
+\definecolor{brand}{HTML}{1E3A8A}
+\definecolor{brandl}{HTML}{DBEAFE}
+\definecolor{ok}{HTML}{15803D}
+\definecolor{bad}{HTML}{B91C1C}
+\definecolor{warn}{HTML}{D97706}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{rowgray}{HTML}{F3F4F6}
+\definecolor{codebg}{HTML}{F8FAFC}
+
+\captionsetup{font=small,labelfont={bf,color=brand}}
+\setlist{itemsep=2pt,topsep=4pt}
+\titleformat{\section}{\needspace{9\baselineskip}\Large\bfseries\color{brand}}{\thesection}{0.6em}{}[{\color{brand}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{brand!85!black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}CSE731 Software Testing -- Final Project}
+\fancyhead[R]{\small\color{muted}TaskFlow: End-to-End Testing}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codebg},frame=single,rulecolor=\color{brandl},
+  keywordstyle=\color{brand}\bfseries,stringstyle=\color{ok},commentstyle=\color{muted},
+  breaklines=true,columns=fullflexible,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=4pt,float=H,
+  morekeywords={await,const,async}}
+
+\newcommand{\pass}{\textcolor{ok}{\textbf{Pass}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtcolorbox{kpi}{colback=brandl!45,colframe=brand,boxrule=0.6pt,arc=2mm,halign=center,valign=center,
+  left=2pt,right=2pt,top=4pt,bottom=4pt,height=1.75cm}
+\newcommand{\kpibox}[2]{\begin{kpi}{\LARGE\bfseries\color{brand}#1}\\[1pt]{\footnotesize #2}\end{kpi}}
+\newtcolorbox{note}{colback=yellow!12,colframe=warn,boxrule=0.5pt,arc=1mm,left=6pt,right=6pt,top=3pt,bottom=3pt,fontupper=\small}
+
+\begin{document}
+
+%================ TITLE PAGE =================
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\large\bfseries INTERNATIONAL INSTITUTE OF INFORMATION TECHNOLOGY BANGALORE\par}
+\vspace{0.3cm}
+{\large CSE731: Software Testing\par}
+{\normalsize Course Final Project -- Term I (2026--27)\par}
+\vspace{1.6cm}
+{\color{brand}\rule{\textwidth}{1.2pt}\par}
+\vspace{0.4cm}
+{\fontsize{30}{36}\selectfont\bfseries\color{brand} End-to-End Testing of TaskFlow\par}
+\vspace{0.3cm}
+{\Large A React\,+\,Express\,+\,PostgreSQL web application tested with Playwright\par}
+\vspace{0.4cm}
+{\color{brand}\rule{\textwidth}{1.2pt}\par}
+\vspace{0.8cm}
+\includegraphics[width=0.78\textwidth]{img/dashboard.png}\par
+\vspace{1cm}
+\begin{tabular}{>{\bfseries}l l}
+\toprule
+Team member 1 & Revanth Puppala \\
+Team member 2 & Jitin Venkata Sai \\
+Repository & \url{https://github.com/jitin1975/Final_Project} \\
+Date & 28 November 2026 \\
+\bottomrule
+\end{tabular}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\vspace{0.6cm}
+
+\begin{center}
+\begin{minipage}{0.23\textwidth}\kpibox{89}{unique test cases}\end{minipage}\hfill
+\begin{minipage}{0.23\textwidth}\kpibox{148}{executions per run}\end{minipage}\hfill
+\begin{minipage}{0.23\textwidth}\kpibox{19}{defects found \& fixed}\end{minipage}\hfill
+\begin{minipage}{0.23\textwidth}\kpibox{100.0\%}{final pass rate}\end{minipage}
+\end{center}
+\newpage
+
+%================ 1 INTRODUCTION =================
+\section{Introduction}
+\textbf{TaskFlow} is a full-stack task manager built for this project. Users register, log in and manage
+personal tasks (title, description, priority, status, due date). Every change is stored in PostgreSQL.
+
+The goal of the project is \textbf{functional end-to-end testing} of the whole stack. Our Playwright suite covers:
+\begin{itemize}
+  \item user registration and authentication;
+  \item adding and editing records, with each change checked \emph{directly in the database};
+  \item the critical workflow across the application;
+  \item negative and edge cases generated with \textbf{both} client-side techniques named in the brief,
+        \textbf{bypass testing} and \textbf{session-data-based testing}. These cover network failures,
+        unauthorized access and form validation errors.
+\end{itemize}
+All tests are ordinary Playwright scripts; no AI agents or agentic testing frameworks are used.
+
+\subsection*{Application features}
+\begin{itemize}
+  \item Registration and login with JWT sessions (2\,h expiry) and bcrypt-hashed passwords.
+  \item Protected dashboard: list, status filter and keyword search over the user's own tasks.
+  \item Create, edit, mark done/reopen and delete tasks (with confirmation); overdue tasks highlighted.
+  \item Clear user feedback for validation errors, network failures, server errors, timeouts and expired sessions.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/login.png}\caption{Login}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/edit-task.png}\caption{Edit task}\end{subfigure}
+\caption{TaskFlow user interface.}
+\end{figure}
+
+%================ 2 ARCHITECTURE =================
+\section{Application Architecture}
+TaskFlow is a three-tier application. The React single-page app talks to the Express REST API using JSON over HTTP;
+in development, Vite proxies \code{/api/*} to the API. The API checks the JWT bearer token, validates every input,
+and reads/writes PostgreSQL with parameterised SQL. The Playwright runner drives real browsers, calls the API directly,
+and queries the test database to confirm that UI actions really changed the stored data.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  tier/.style={draw=#1,fill=#1!7,rounded corners=4pt,line width=0.8pt,minimum width=4.4cm,minimum height=4.6cm},
+  box/.style={draw=#1!60,fill=white,rounded corners=2pt,align=left,font=\scriptsize,inner sep=4pt,text width=3.8cm},
+  hdr/.style={font=\small\bfseries,text=#1!70!black},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.8pt,draw=black!70},
+  tst/.style={-{Stealth[length=2.2mm]},line width=0.8pt,draw=violet,dashed}]
+\node[tier=blue] (c) at (0,0) {};
+\node[hdr=blue] at ([yshift=-9pt]c.north) {Browser (client tier)};
+\node[box=blue,anchor=north] (spa) at ([yshift=-20pt]c.north) {\textbf{React 19 SPA (Vite)}\\
+  $\bullet$ Register / Login\\ $\bullet$ Dashboard: list, filter, search\\ $\bullet$ Task form: create / edit\\
+  $\bullet$ Client-side validation\\ $\bullet$ \texttt{api.js}: fetch, timeout,\\ \quad error \& 401 handling};
+\node[box=blue,anchor=north] (ls) at ([yshift=-6pt]spa.south) {\textbf{localStorage}\\ session: JWT \texttt{token}, \texttt{user}};
+
+\node[tier=green!60!black] (s) at (5.6,0) {};
+\node[hdr=green!60!black] at ([yshift=-9pt]s.north) {Application server};
+\node[box=green!60!black,anchor=north] (api) at ([yshift=-20pt]s.north) {\textbf{Node.js + Express 4}\\
+  $\bullet$ \texttt{/api/auth}: register, login, me\\ $\bullet$ \texttt{/api/tasks}: CRUD, filter, search\\
+  $\bullet$ \texttt{requireAuth}: JWT verify\\ $\bullet$ Server-side validation\\ $\bullet$ bcrypt hashing\\
+  $\bullet$ Error handler (400/404/413/503)\\ $\bullet$ \texttt{/api/health} (DB status)};
+
+\node[tier=orange] (d) at (11.2,0) {};
+\node[hdr=orange] at ([yshift=-9pt]d.north) {Database server};
+\node[cylinder,shape border rotate=90,draw=orange!80,fill=white,aspect=0.18,minimum width=3.6cm,minimum height=3.4cm,
+  align=center,font=\scriptsize] (db) at ([yshift=-0.2cm]d.center) {\textbf{PostgreSQL 16}\\[3pt]
+  \texttt{users}(id, name, email,\\ password\_hash)\\[3pt] \texttt{tasks}(id, user\_id FK,\\ title, priority,\\ status, due\_date)};
+
+\draw[arr] ([yshift=6pt]spa.east) -- node[above,font=\tiny]{HTTP / JSON} ([yshift=6pt]api.west);
+\draw[arr] ([yshift=-8pt]api.west) -- node[below,font=\tiny]{Bearer JWT} ([yshift=-8pt]spa.east);
+\draw[arr] ([yshift=6pt]api.east) -- node[above,font=\tiny]{SQL (pg)} ([yshift=6pt]db.west);
+\draw[arr] ([yshift=-8pt]db.west) -- node[below,font=\tiny]{rows} ([yshift=-8pt]api.east);
+
+\node[draw=violet,fill=violet!6,rounded corners=4pt,line width=0.8pt,align=center,font=\scriptsize,
+  minimum width=10cm,inner sep=5pt] (pw) at (5.6,-4.0) {\small\bfseries\color{violet!70!black} Playwright Test runner\\[1pt]
+  E2E specs (Chromium, Chrome, Firefox, WebKit) $\cdot$ API specs $\cdot$ DB assertions $\cdot$
+  route interception $\cdot$ offline mode $\cdot$ localStorage tampering};
+\draw[tst] (pw.north west) ++(1.2,0) -- node[left,font=\tiny,text=violet]{drives browser} (c.south);
+\draw[tst] (pw.north) -- node[right,font=\tiny,text=violet]{API requests} (s.south);
+\draw[tst] (pw.north east) ++(-1.2,0) -- node[right,font=\tiny,text=violet]{verifies rows} (d.south);
+\end{tikzpicture}
+\caption{TaskFlow architecture and how the test suite interacts with each tier.}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+\toprule
+Tier & Technology & Responsibility \\
+\midrule
+Web UI & React 19, React Router 7, Vite 8 & Pages, client validation, session in \code{localStorage}, error and timeout messages \\
+Server & Node.js, Express 4, jsonwebtoken, bcryptjs & REST API, authentication, server-side validation, central error handling \\
+Database & PostgreSQL 16 (\code{pg}) & \code{users}, \code{tasks} (FK, CHECK constraints); separate \code{taskdb\_test} for tests \\
+Testing & Playwright Test 1.63 & Browser E2E, API and resilience projects; HTML/JSON reports, traces, screenshots, videos \\
+\bottomrule
+\end{tabularx}
+\caption{Technology stack.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{l l l}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Behaviour} \\
+\midrule
+POST & \code{/api/auth/register} & create account $\rightarrow$ token + user (400, 409) \\
+POST & \code{/api/auth/login} & token + user (401 generic message) \\
+GET & \code{/api/tasks?status=\&q=} & list own tasks, filter, search \\
+POST & \code{/api/tasks} & create task (400 / 413 on bad input) \\
+GET\,/\,PUT\,/\,DELETE & \code{/api/tasks/:id} & own task only, otherwise 404 \\
+GET & \code{/api/health} & API and database status (200 / 503) \\
+\bottomrule
+\end{tabular}
+\caption{REST API (all task routes need a Bearer token).}
+\end{table}
+
+%================ 3 PROBLEMS =================
+\section{Testing Problems Considered}
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\bfseries}p{3.4cm} X}
+\toprule
+ID & Problem & Question the tests answer \\
+\midrule
+P1 & Authentication & Are valid users registered and logged in, and invalid, duplicate or weak inputs rejected? Are passwords hashed? \\
+P2 & Database updates & Do create, edit, complete and delete in the UI produce exactly the expected PostgreSQL rows, and do they persist? \\
+P3 & Critical workflow & Does the full user journey work, and are simultaneous users isolated? \\
+P4 & Form validation \& bypass & If the client-side checks are bypassed, does the server still reject the bad data? \\
+P5 & Session data & What happens with missing, tampered, expired or forged tokens, or an edited user object? \\
+P6 & Unauthorized access & Can anonymous users or other users read or change someone else's tasks (IDOR)? \\
+P7 & Network failures & Aborted requests, offline mode, 500/502 errors, slow or hung API, duplicate or late responses. \\
+P8 & Robustness & Invalid record IDs, oversized payloads, broken links, dropped database connections. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%================ 4 METHODOLOGY =================
+\section{Testing Methodology}
+\begin{itemize}
+  \item \textbf{Test levels.} Browser end-to-end tests (UI $\rightarrow$ API $\rightarrow$ DB) and API-level tests.
+        Every test that writes data also checks the database rows through the \code{pg} driver.
+  \item \textbf{Design techniques.} Equivalence partitioning and boundary values, e.g. password 7/8 characters,
+        title 100/101, description 500/501, due date yesterday/today, invalid email classes.
+  \item \textbf{Test data.} Each test registers its own unique user, so tests are independent and can run in parallel.
+        The test database is reset once in global setup. The application database is never touched.
+  \item \textbf{Oracle hardening.} A custom \code{page} fixture fails any browser test in which the page logs a
+        JavaScript error. This guard exposed a hidden redirect loop (BUG-09).
+  \item \textbf{Process.} Run the suite $\rightarrow$ log a defect for each failure $\rightarrow$ fix the application $\rightarrow$ re-run.
+        This was followed by a strict audit that added 12 new test cases and a further round of fixes (Section~\ref{sec:stats}).
+\end{itemize}
+
+\subsection{Client-side technique 1: Bypass testing}
+Client-side constraints (HTML \code{maxlength}, fixed \code{<select>} options, JavaScript validation) are deliberately
+defeated, and the tests confirm that the \emph{server} still rejects the input and that nothing reaches the database. We bypass in three ways:
+\begin{enumerate*}[label=(\alph*)]
+  \item changing the live DOM;
+  \item rewriting the outgoing request with \code{page.route()} after client validation has passed;
+  \item sending raw API requests with no UI at all.
+\end{enumerate*}
+\begin{lstlisting}[language=Java]
+// TC-BYP-04: client validation passes, then the request body is tampered with
+await page.route('**/api/tasks', async (route) => {
+  const body = route.request().postDataJSON();
+  await route.continue({ postData: JSON.stringify({ ...body, title: '     ' }) });
+});
+await expect(page.getByTestId('error-title')).toHaveText('Title is required');
+\end{lstlisting}
+
+\subsection{Client-side technique 2: Session-data-based testing}
+The session lives in \code{localStorage} (JWT \code{token} and \code{user} object). The tests:
+\begin{itemize}
+  \item remove the token;
+  \item change the token's signature;
+  \item replace it with an expired JWT, or with a JWT signed with a wrong secret for another user's id;
+  \item delete the user from the database while the session is still active;
+  \item edit or corrupt the stored \code{user} object;
+  \item swap the token in the middle of a form submission;
+  \item compare tabs with separate browser contexts.
+\end{itemize}
+The expected behaviour is a safe logout with a clear message, and no data leak.
+\begin{lstlisting}[language=Java]
+// TC-SES-03: expired token -> must be logged out with a message
+const expired = jwt.sign({ userId: user.id, exp: now - 60 }, SECRET);
+await setSession(page, { ...user, token: expired });
+await page.goto('/');
+await expect(page).toHaveURL(/\/login\?expired=1$/);
+\end{lstlisting}
+
+\subsection{Network failures and unauthorized access}
+Network faults are injected with \code{route.abort()}, \code{context.setOffline()}, \code{route.fulfill()} (500/502)
+and artificial delays. A hung server is simulated with Playwright's fake clock. Unauthorized access is tested
+anonymously, with malformed headers, and across users (IDOR) at both the UI and API levels.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/register-errors.png}\caption{Form validation errors}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/session-expired.png}\caption{Tampered session $\rightarrow$ logged out}\end{subfigure}\\[6pt]
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/network-error.png}\caption{Network failure with Retry}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{img/task-not-found.png}\caption{Invalid / foreign task ID}\end{subfigure}
+\caption{Negative cases as the user sees them (captured from the running application).}
+\end{figure}
+
+%================ 5 TOOLS =================
+\section{Choice of Tools and Browser Compatibility}
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X X}
+\toprule
+Criterion & \textbf{Playwright (chosen)} & Selenium & Cypress \\
+\midrule
+Browser engines & Chromium, Firefox, WebKit, one API & Chrome, Firefox, Edge, Safari via drivers & Chromium family + Firefox \\
+Request interception / rewrite & Built in (\code{page.route}) & Needs proxy / BiDi & Built in (\code{cy.intercept}) \\
+Offline mode & \code{context.setOffline()} & Chrome-only (CDP) & Not built in \\
+Multiple users & Isolated contexts in one test & Separate sessions & Single tab \\
+API testing & \code{APIRequestContext} & Extra library & \code{cy.request} \\
+Debugging & Traces, screenshots, video, HTML report & Manual & Screenshots, video \\
+\bottomrule
+\end{tabularx}
+\caption{Tool comparison.}
+\end{table}
+
+\textbf{Why Playwright.} The brief requires negative tests for network failures, unauthorized access and form validation,
+built with client-side techniques. Playwright supports all of these natively:
+\begin{itemize}
+  \item request rewriting for bypass testing;
+  \item \code{localStorage} access for session-data testing;
+  \item offline mode and a fake clock for network failures and timeouts;
+  \item isolated contexts for multi-user tests.
+\end{itemize}
+Its \code{APIRequestContext} replaced \textbf{Postman}: the API tests live in the same suite, share helpers and run with one command.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{l l l l}
+\toprule
+\textbf{Project} & \textbf{Browser} & \textbf{Engine} & \textbf{Status} \\
+\midrule
+api / resilience & -- (HTTP only) & -- & \pass\ executed \\
+chromium & Chromium 153 (Playwright headless shell) & Blink / V8 & \pass\ executed \\
+chrome & Google Chrome for Testing 153 & Blink / V8 & \pass\ executed \\
+firefox & Firefox (Playwright build) & Gecko & configured, not executed* \\
+webkit & WebKit (Safari engine) & WebKit & configured, not executed* \\
+\bottomrule
+\end{tabular}
+\caption{Browser compatibility matrix.}
+\end{table}
+\begin{note}
+*Our test environment blocked the Playwright browser download servers, so Firefox and WebKit could not be installed there.
+Both projects are configured, and \code{npx playwright install \&\& npm test} runs them on any normal machine.
+The application uses only standard web APIs, and the tests use role, label and test-id locators.
+\end{note}
+
+%================ 6 STATS =================
+\section{Test Case Summary and Execution Results}\label{sec:stats}
+The complete catalogue (ID, preconditions, steps, expected and actual result, status) is in
+\code{docs/TEST\_CASES.md} in the repository. Raw Playwright logs and JSON results for every run are in \code{docs/test-runs/}.
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{rowgray}{white}
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Category} & \textbf{Cases} & \textbf{Executions} & \textbf{Audit run (pre-fix)} & \textbf{Final run} \\
+\midrule
+Registration \& authentication & 14 & 28 & 28 / 28 & \textcolor{ok}{28 / 28} \\
+Task CRUD \& DB updates & 12 & 24 & 24 / 24 & \textcolor{ok}{24 / 24} \\
+Critical workflows & 2 & 4 & 4 / 4 & \textcolor{ok}{4 / 4} \\
+Bypass testing (UI) & 7 & 14 & 14 / 14 & \textcolor{ok}{14 / 14} \\
+Session-data testing & 9 & 18 & 18 / 18 & \textcolor{ok}{18 / 18} \\
+Network failures & 8 & 16 & 16 / 16 & \textcolor{ok}{16 / 16} \\
+UI robustness \& navigation & 7 & 14 & \textcolor{bad}{2 / 14} & \textcolor{ok}{14 / 14} \\
+Unauthorized access (API) & 5 & 5 & 5 / 5 & \textcolor{ok}{5 / 5} \\
+Server validation via bypass (API) & 20 & 20 & 20 / 20 & \textcolor{ok}{20 / 20} \\
+API robustness \& DB loss & 5 & 5 & \textcolor{bad}{1 / 5} & \textcolor{ok}{5 / 5} \\
+\midrule
+\rowcolor{brandl}\textbf{Total} & \textbf{89} & \textbf{148} & \textbf{132 / 148} & \textbf{148 / 148} \\
+\bottomrule
+\end{tabular}
+\caption{Test cases per category. API tests run once; browser tests run on Chromium and Chrome.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.52\textwidth}
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, width=\linewidth, height=5.4cm, bar width=20pt, ymin=0, ymax=165,
+  symbolic x coords={Run 1,Run 2,Run 3,Run 5}, xtick=data, ylabel={executions}, ylabel style={font=\small},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\footnotesize,draw=none},
+  tick label style={font=\footnotesize}, enlarge x limits=0.18,
+  nodes near coords style={font=\scriptsize}, axis lines*=left, ymajorgrids, grid style={black!10}]
+\addplot+[fill=ok!75,draw=ok] coordinates {(Run 1,95) (Run 2,129) (Run 3,132) (Run 5,148)};
+\addplot+[fill=bad!75,draw=bad] coordinates {(Run 1,34) (Run 2,0) (Run 3,16) (Run 5,0)};
+\legend{Passed, Failed}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}\small
+\begin{tabular}{l c c}
+\toprule
+\textbf{Run} & \textbf{Passed} & \textbf{Rate} \\
+\midrule
+Run 1 -- original build & 95/129 & 73.6\% \\
+Run 2 -- after fixes & 129/129 & 100.0\% \\
+Run 3 -- audit, pre-fix & 132/148 & 89.2\% \\
+\rowcolor{brandl}Run 5 -- final & 148/148 & 100.0\% \\
+\bottomrule
+\end{tabular}\\[6pt]
+\footnotesize Run 4 was a stability run that exposed BUG-11. Retries were disabled in every run, so the numbers are first-attempt results.
+\end{minipage}
+\caption{Execution history (from the recorded JSON results).}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{l c c}
+\toprule
+\textbf{Reliability check (final code)} & \textbf{Executions} & \textbf{Result} \\
+\midrule
+Final run (api + resilience + Chromium + Chrome) & 148 & \pass\ (100\%, fail 0\%) \\
+Repeat each test twice (\code{--repeat-each=2}) & 294 & \pass\ (294 / 294) \\
+Resilience test repeated three times & 3 & \pass\ (3 / 3) \\
+Serial order (\code{--workers=1}): order independence & 88 & \pass\ (88 / 88) \\
+\bottomrule
+\end{tabular}
+\caption{Repeatability and order-independence results.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{img/playwright-report.png}
+\caption{Playwright HTML report of the final run (147 tests in the main projects, all passed).}
+\end{figure}
+
+%================ 7 BUGS =================
+\section{Bug Reports}
+Every defect below was detected by an automated test (or during the audit), fixed in the source code, and confirmed fixed in the final run.
+Full reports (expected vs.\ actual, root cause, fix) are in \code{docs/BUG\_REPORTS.md}.
+{\small
+\rowcolors{2}{rowgray}{white}
+\begin{longtable}{>{\bfseries}l p{6.3cm} c p{4.6cm}}
+\toprule
+ID & Defect & Severity & Detected by \\
+\midrule
+\endhead
+BUG-01 & API accepts a whitespace-only task title & \textcolor{bad}{\textbf{High}} & TC-BYP-04, TC-VAL-02, TC-VAL-12 \\
+BUG-02 & Title over 100 characters causes HTTP 500 & \textcolor{bad}{\textbf{High}} & TC-BYP-01, TC-VAL-03 \\
+BUG-03 & Past due dates accepted by the API & \textcolor{warn}{\textbf{Medium}} & TC-BYP-05, TC-VAL-08 \\
+BUG-04 & Impossible date 2030-02-30 causes HTTP 500 & \textcolor{warn}{\textbf{Medium}} & TC-VAL-10 \\
+BUG-05 & Email addresses case-sensitive (duplicate accounts, failed login) & \textcolor{bad}{\textbf{High}} & TC-AUTH-08, TC-AUTH-11, TC-VAL-20 \\
+BUG-06 & Invalid/expired/forged session not handled & \textcolor{bad}{\textbf{High}} & TC-SES-02,03,04,06,09 \\
+BUG-07 & Double-click on Create task creates duplicates & \textcolor{warn}{\textbf{Medium}} & TC-NET-06 \\
+BUG-08 & Late response overwrites user input in Edit form & \textcolor{warn}{\textbf{Medium}} & TC-NET-08 (first seen in TC-WF-01) \\
+BUG-09 & Infinite redirect loop after logout & \textcolor{warn}{\textbf{Medium}} & TC-AUTH-14 (+ console-error guard) \\
+BUG-10 & API process crashes when PostgreSQL drops a connection & \textcolor{bad}{\textbf{High}} & TC-ROB-05; manual DB restart \\
+BUG-11 & Database error during authentication logs the user out & \textcolor{bad}{\textbf{High}} & Stability run (TC-ROB-01 got 401 while TC-ROB-05 ran) \\
+BUG-12 & Out-of-range task IDs cause HTTP 500; hex IDs accepted & \textcolor{warn}{\textbf{Medium}} & TC-ROB-01, TC-UI-03 \\
+BUG-13 & Hung API leaves the UI loading forever & \textcolor{warn}{\textbf{Medium}} & TC-NET-09 \\
+BUG-14 & Request body over 100 kB returns 500 & \textcolor{muted}{\textbf{Low}} & TC-ROB-02 \\
+BUG-15 & Search treats \% and \_ as wildcards & \textcolor{muted}{\textbf{Low}} & TC-ROB-04 \\
+BUG-16 & Task marked done stays in the "To do" filtered list & \textcolor{muted}{\textbf{Low}} & TC-TASK-13 \\
+BUG-17 & Success message repeats after page reload & \textcolor{muted}{\textbf{Low}} & TC-TASK-14 \\
+BUG-18 & Deleting an already-deleted task shows an error and leaves a stale card & \textcolor{muted}{\textbf{Low}} & TC-TASK-15 \\
+BUG-19 & 404 page is a dead end & \textcolor{muted}{\textbf{Low}} & TC-UI-01 \\
+\bottomrule
+\end{longtable}}
+Other audit findings fixed:
+\begin{itemize}
+  \item The JWT secret had a hard-coded fallback; the server now refuses to start in production without one.
+  \item \code{npm test} required Google Chrome; it now uses only the browsers Playwright downloads.
+  \item The disruptive connection-loss test now runs on its own, after the main suite.
+  \item Unused template files were removed.
+\end{itemize}
+
+%================ 8 REPO =================
+\section{Repository and Setup}
+\textbf{Repository:} \url{https://github.com/jitin1975/Final_Project}. It contains:
+\begin{itemize}
+  \item application source: \code{client/}, \code{server/}, \code{db/};
+  \item tests: \code{tests/} and \code{playwright.config.js};
+  \item test documentation: \code{docs/};
+  \item a README with full instructions.
+\end{itemize}
+\begin{lstlisting}[language=bash]
+npm run install:all        # root (Playwright), server and client dependencies
+npx playwright install     # Playwright browsers (Chromium, Firefox, WebKit)
+docker compose up -d       # or create databases taskdb and taskdb_test in local PostgreSQL
+npm run dev                # application on http://localhost:5173 (API on :5001)
+npm test                   # full suite (starts API + UI on the test database)
+npm run report             # open the HTML report
+\end{lstlisting}
+Requirements: Node.js 20+ and PostgreSQL 14+. Credentials are configured through \code{server/.env} and \code{.env.test}
+(example files are provided). \code{JWT\_SECRET} is mandatory in production.
+
+%================ 9 CONCLUSION =================
+\section{Conclusion}
+The suite meets every requirement of the brief:
+\begin{itemize}
+  \item registration and authentication;
+  \item record creation and editing verified in PostgreSQL;
+  \item the end-to-end critical workflow;
+  \item negative and edge cases from bypass testing and session-data testing, covering network failures,
+        unauthorized access and form validation.
+\end{itemize}
+Testing found \textbf{19 real defects}. These included a server crash on database connection loss
+and validation rules that existed only in the browser, which only the bypass tests could reach.
+After the fixes, all 148 executions pass, and they pass repeatedly in any order.
+The only remaining gap is executing the configured Firefox and WebKit projects outside our restricted environment.
+
+\end{document}

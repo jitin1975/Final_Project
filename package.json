@@ -1,0 +1,24 @@
+{
+  "name": "taskflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TaskFlow - React + Express + Node + PostgreSQL task manager with Playwright end-to-end tests (CSE731 Software Testing project)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "test": "playwright test --project=api --project=chromium --project=firefox --project=webkit && playwright test --project=resilience --no-deps",
+    "test:chromium": "playwright test --project=api --project=chromium && playwright test --project=resilience --no-deps",
+    "test:chrome": "playwright test --project=chrome",
+    "test:api": "playwright test --project=api",
+    "test:headed": "playwright test --project=chromium --headed",
+    "report": "playwright show-report",
+    "test:resilience": "playwright test --project=resilience --no-deps"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "concurrently": "^9.1.0",
+    "dotenv": "^16.4.5",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}

@@ -1,0 +1,16 @@
+# Optional: starts PostgreSQL 16 with both databases (taskdb for the app, taskdb_test for tests).
+# Usage: docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: taskdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/create-test-db.sql:/docker-entrypoint-initdb.d/01-create-test-db.sql:ro
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

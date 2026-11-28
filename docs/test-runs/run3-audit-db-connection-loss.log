@@ -1,0 +1,50 @@
+
+Running 1 test using 1 worker
+
+[WebServer]       throw er; // Unhandled 'error' event
+[WebServer] error: terminating connection due to administrator command
+[WebServer]     at parseErrorMessage (server/node_modules/pg-protocol/dist/parser.js:306:11)
+[WebServer] Emitted 'error' event on BoundPool instance at:
+[WebServer]     at Client._handleErrorEvent (server/node_modules/pg/lib/client.js:422:10)
+[WebServer]     at Client._handleErrorMessage (server/node_modules/pg/lib/client.js:433:12)
+[WebServer]     _events: [Object: null prototype] { error: [Function (anonymous)] },
+[WebServer]     _connectionError: false,
+[WebServer]         error: [Function: bound _handleErrorEvent],
+[WebServer]         errorMessage: [Function: bound _handleErrorMessage],
+[WebServer]         _hadError: false,
+[WebServer]         _closeAfterHandlingError: false,
+[WebServer]           error: [Function: reportStreamError],
+  ✘  1 [api] › tests/api/robustness.spec.js:75:1 › TC-ROB-05 API keeps working after its database connections are dropped (669ms)
+
+
+  1) [api] › tests/api/robustness.spec.js:75:1 › TC-ROB-05 API keeps working after its database connections are dropped 
+
+    Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:5001
+    Call log:
+      - → GET http://localhost:5001/api/health
+        - user-agent: Playwright/1.63.0 (x64; ubuntu 24.04) node/22.23
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+
+
+      84 |   await new Promise((r) => setTimeout(r, 500));
+      85 |
+    > 86 |   const health = await request.get('/api/health');
+         |                                ^
+      87 |   expect(health.status()).toBe(200);
+      88 |   expect(await health.json()).toEqual({ status: 'ok', database: 'up' });
+      89 |   const list = await request.get('/api/tasks', { headers: auth(user.token) });
+        at tests/api/robustness.spec.js:86:32
+
+    Error Context: test-results/robustness-TC-ROB-05-API-k-04583-ase-connections-are-dropped-api/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/robustness-TC-ROB-05-API-k-04583-ase-connections-are-dropped-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/robustness-TC-ROB-05-API-k-04583-ase-connections-are-dropped-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [api] › tests/api/robustness.spec.js:75:1 › TC-ROB-05 API keeps working after its database connections are dropped 
